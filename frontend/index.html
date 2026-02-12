@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Image Detector - Professional UI</title>
+
+<style>
+/* Basic Reset */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: #fdfaf1; /* Light cream background from your ref */
+    background-image: radial-gradient(#d1d1d1 0.5px, transparent 0.5px); /* Subtle grid/dot pattern */
+    background-size: 30px 30px;
+    min-height: 100vh;
+    color: #0b3d3f;
+}
+
+/* NAVBAR */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 80px;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: 700;
+    color: #0b3d3f;
+    letter-spacing: -0.5px;
+}
+
+nav ul {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+nav ul li {
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+nav ul li:hover { color: #ff3d77; }
+
+.sign {
+    background: #ff3d77;
+    color: white;
+    padding: 10px 22px;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* HERO SECTION */
+.hero {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    font-size: 16px;
+    color: #666;
+    margin-bottom: 40px;
+}
+
+/* MAIN UPLOAD CONTAINER (The Mint Box) */
+.upload-container {
+    max-width: 850px;
+    margin: auto;
+    background: #a3d9cf; /* The specific mint/teal color from your pic */
+    padding: 40px;
+    border-radius: 30px;
+    border: 1px solid rgba(0,0,0,0.05);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+}
+
+/* DASHED UPLOAD AREA */
+.drop-zone {
+    background: rgba(255, 255, 255, 0.2);
+    border: 2px dashed rgba(255, 255, 255, 0.5);
+    border-radius: 20px;
+    padding: 40px;
+    margin-bottom: 30px;
+    transition: 0.3s;
+}
+
+.drop-zone:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.drop-zone h2 { margin-bottom: 10px; }
+
+input[type="file"] {
+    margin: 15px 0;
+    font-size: 14px;
+}
+
+/* BUTTON */
+.btn-detect {
+    background: #5b2be0;
+    color: white;
+    padding: 15px 40px;
+    font-size: 18px;
+    font-weight: 600;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 4px 15px rgba(91, 43, 224, 0.3);
+}
+
+.btn-detect:hover {
+    background: #4520b5;
+    transform: translateY(-2px);
+}
+
+/* RESULT CARDS (White Boxes) */
+.result-flex {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 40px;
+}
+
+.result-box {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    text-align: left;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.03);
+}
+
+.result-box h3 {
+    font-size: 18px;
+    margin-bottom: 15px;
+    color: #333;
+    border-bottom: 2px solid #f0f0f0;
+    padding-bottom: 10px;
+    text-align: center;
+}
+
+.preview img {
+    width: 100%;
+    border-radius: 12px;
+    display: none;
+    object-fit: cover;
+    max-height: 200px;
+}
+
+#result, #details {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #444;
+}
+
+/* FOOTER */
+footer {
+    margin-top: 100px;
+    background: #0b3d3f;
+    color: white;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+footer p { opacity: 0.7; font-size: 14px; margin-top: 10px; }
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">🧠 AI Detector</div>
+    <ul>
+        <li>Features</li>
+        <li>Docs</li>
+        <li>Pricing</li>
+    </ul>
+    <div class="sign">Sign In</div>
+</nav>
+
+<div class="hero">
+    <h1>AI Image Detector</h1>
+    <p>Upload any image to verify its authenticity with our deep learning model.</p>
+
+    <div class="upload-container">
+        <div class="drop-zone">
+            <h2>Upload Image</h2>
+            <input type="file" id="fileInput">
+            <p style="font-size: 13px; color: #444;">Supports JPG, PNG, WEBP</p>
+        </div>
+        
+        <button class="btn-detect" onclick="detect()">Start Detection ↗</button>
+
+        <div class="result-flex">
+            <div class="result-box preview">
+                <h3>Uploaded Image</h3>
+                <img id="preview">
+            </div>
+
+            <div class="result-box">
+                <h3>Prediction Results</h3>
+                <div id="result">Waiting for upload...</div>
+            </div>
+
+            <div class="result-box">
+                <h3>AI Analysis</h3>
+                <div id="details">
+                    Noise Pattern: -- <br>
+                    AI Confidence: -- <br>
+                    Texture Score: -- <br>
+                    GAN Pattern: --
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <h2>AI Image Detector</h2>
+    <p>Final Year Project | Deep Learning Based Detection</p>
+    <p>Designed with precision for FYP 2026</p>
+</footer>
+
+<script>
+/* JS Functionality as per your requirement (Kept same) */
+async function detect(){
+    let file=document.getElementById("fileInput").files[0];
+    if(!file){
+        alert("Please upload an image first");
+        return;
+    }
+
+    document.getElementById("preview").src=URL.createObjectURL(file);
+    document.getElementById("preview").style.display="block";
+    document.getElementById("result").innerHTML="Analyzing patterns...";
+
+    let formData=new FormData();
+    formData.append("file",file);
+
+    try{
+        let res=await fetch("http://127.0.0.1:8000/predict",{
+            method:"POST",
+            body:formData
+        });
+
+        let data=await res.json();
+
+        document.getElementById("result").innerHTML=
+        "<strong>Prediction:</strong> "+data.label+"<br><strong>Confidence:</strong> "+data.confidence+"%";
+
+        /* EXTRA AI DETAILS (fake display for demo) */
+        document.getElementById("details").innerHTML=
+        "Noise Pattern: "+(Math.random()*100).toFixed(2)+"%<br>"+
+        "AI Confidence: "+data.confidence+"%<br>"+
+        "Texture Score: "+(Math.random()*100).toFixed(2)+"%<br>"+
+        "GAN Pattern: Detected";
+
+    }catch(e){
+        document.getElementById("result").innerHTML="<span style='color:red'>Backend error: Check if server is running</span>";
+    }
+}
+</script>
+
+</body>
+</html>
